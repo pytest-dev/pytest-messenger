@@ -18,6 +18,7 @@ class TestResult:
     error: int
     xfailed: int
     xpassed: int
+    rerun_summary: str
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -33,6 +34,19 @@ def pytest_terminal_summary(terminalreporter, exitstatus, config):
     test_result.error = len(terminalreporter.stats.get('error', []))
     test_result.xfailed = len(terminalreporter.stats.get("xfailed", []))
     test_result.xpassed = len(terminalreporter.stats.get("xpassed", []))
+    test_result.rerun_summary = ''
+    if config.pluginmanager.hasplugin('rerunfailures'):
+        reruns = terminalreporter.stats.get('rerun', [])
+        if reruns:
+            rerun_ids = {report.nodeid for report in reruns}
+            passed_ids = {report.nodeid for report in terminalreporter.stats.get('passed', [])}
+            unsuccessful_ids = {
+                report.nodeid
+                for outcome in ('failed', 'error', 'skipped', 'xfailed', 'xpassed')
+                for report in terminalreporter.stats.get(outcome, [])
+            }
+            flaky = len((rerun_ids & passed_ids) - unsuccessful_ids)
+            test_result.rerun_summary = ' Reruns=%s Flaky=%s' % (len(reruns), flaky)
     if config.option.slack_hook:
         slack_send_message(test_result, config, exitstatus)
     if config.option.ding_secret and config.option.ding_access_token:

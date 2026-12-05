@@ -1,3 +1,4 @@
 mock
 pytest-xdist
+pytest-rerunfailures
 requests==2.24.0
