@@ -45,6 +45,11 @@ You can install "pytest-messenger" via `pip`_::
 
     $ pip install pytest-messenger
 
+When pytest-rerunfailures is installed and tests are rerun, reports include
+``Reruns`` (the number of rerun outcomes) and ``Flaky`` (the number of tests
+that eventually passed after a rerun). Slack's ``--only_failed`` behavior is
+unchanged.
+
 
 
 

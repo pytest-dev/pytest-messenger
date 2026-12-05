@@ -141,6 +141,7 @@ def slack_send_message(test_result, config, exitstatus):
             test_result.error,
             test_result.xfailed,
             test_result.xpassed)
+        final_results += test_result.rerun_summary
     if slack_test_name:
         final_results = 'Test=%s ' % (slack_test_name) + final_results
     if report_link:

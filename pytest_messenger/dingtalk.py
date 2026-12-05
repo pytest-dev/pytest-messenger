@@ -59,6 +59,7 @@ def ding_send_message(test_result, config, exitstatus):
         test_result.error,
         test_result.xfailed,
         test_result.xpassed)
+    final_results += test_result.rerun_summary
     if report_link:
         final_results = '<%s | %s>' % (report_link, final_results)
     payload = {
