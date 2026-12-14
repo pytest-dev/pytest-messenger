@@ -42,7 +42,7 @@ def test_pytest_messenger_slack_failed(testdir):
     slack_hook_report_host = 'http://report_link.com'
     slack_hook_channel = 'test'
     slack_hook_icon_emoji = ':thumbsdown:'
-    expected_text = '<http://report_link.com|Passed=1 Failed=1 Skipped=1 Error=1 XFailed=1 XPassed=1>'
+    expected_text = "<http://report_link.com|Passed=1 Failed=1 Skipped=1 Error=1 XFailed=1 XPassed=1 | test_pytest_messenger_slack_failed.py::test_fail: assert 1 == 2 | test_pytest_messenger_slack_failed.py::test_error: fixture 'test' not found>"
     with mock.patch('requests.post') as mock_post:
         testdir.runpytest('--slack_channel', slack_hook_channel,
                           '--slack_hook', slack_hook_host,
@@ -295,7 +295,7 @@ def test_only_failed(testdir):
     slack_hook_report_host = 'http://report_link.com'
     slack_hook_channel = 'test'
     slack_hook_icon_emoji = ':thumbsdown:'
-    expected_text = '<http://report_link.com|Failed=1 Error=1>'
+    expected_text = "<http://report_link.com|Failed=1 Error=1 | test_only_failed.py::test_fail: assert 1 == 2 | test_only_failed.py::test_error: fixture 'test' not found>"
     with mock.patch('requests.post') as mock_post:
         testdir.runpytest('--slack_channel', slack_hook_channel,
                           '--slack_hook', slack_hook_host,
@@ -385,7 +385,7 @@ def test_xdist_count(testdir):
     slack_hook_report_host = 'http://report_link.com'
     slack_hook_channel = 'test'
     slack_hook_icon_emoji = ':thumbsdown:'
-    expected_text = '<http://report_link.com|Passed=7 Failed=1 Skipped=0 Error=0 XFailed=0 XPassed=0>'
+    expected_text = "<http://report_link.com|Passed=7 Failed=1 Skipped=0 Error=0 XFailed=0 XPassed=0 | test_xdist_count.py::test_fail_8: assert 1 == 0>"
     with mock.patch('requests.post') as mock_post:
         testdir.runpytest('-n', '2',
                           '--slack_channel', slack_hook_channel,
