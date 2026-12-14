@@ -7,6 +7,17 @@ import urllib.parse
 import requests
 
 
+def _format_failed_details(test_result):
+    details = []
+    for report in test_result.failed_details:
+        details.append(report)
+    for report in test_result.error_details:
+        details.append(report)
+    if not details:
+        return ''
+    return ' | '.join(details)
+
+
 def add_ding_options(parser):
     group = parser.getgroup('pytest-messenger[ding]')
     group.addoption(
@@ -59,6 +70,9 @@ def ding_send_message(test_result, config, exitstatus):
         test_result.error,
         test_result.xfailed,
         test_result.xpassed)
+    failed_details = _format_failed_details(test_result)
+    if failed_details:
+        final_results = '%s | %s' % (final_results, failed_details)
     if report_link:
         final_results = '<%s | %s>' % (report_link, final_results)
     payload = {

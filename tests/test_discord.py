@@ -38,7 +38,7 @@ def test_pytest_messenger_discord_failed(testdir):
 
     discord_webhook = 'http://discord.test/webhook'
     report_link = 'http://report_link.com'
-    expected_text = 'http://report_link.com\nPassed=1 Failed=1 Skipped=1 Error=1 XFailed=1 XPassed=1'
+    expected_text = "http://report_link.com\nPassed=1 Failed=1 Skipped=1 Error=1 XFailed=1 XPassed=1 | test_pytest_messenger_discord_failed.py::test_fail: assert 1 == 2 | test_pytest_messenger_discord_failed.py::test_error: fixture 'test' not found"
     with mock.patch('requests.post') as mock_post:
         testdir.runpytest('--discord_webhook', discord_webhook,
                           '--discord_report_link', report_link)

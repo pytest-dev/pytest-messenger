@@ -37,7 +37,7 @@ def test_pytest_messenger_ding_failed(testdir):
     ding_secret = 'SuperSecret'
     ding_access = 'UnlimitedAccess'
     report_link = 'http://report_link.com'
-    expected_text = '<http://report_link.com | Passed=1 Failed=1 Skipped=1 Error=1 XFailed=1 XPassed=1>'
+    expected_text = "<http://report_link.com | Passed=1 Failed=1 Skipped=1 Error=1 XFailed=1 XPassed=1 | test_pytest_messenger_ding_failed.py::test_fail: assert 1 == 2 | test_pytest_messenger_ding_failed.py::test_error: fixture 'test' not found>"
     with mock.patch('requests.post') as mock_post:
         testdir.runpytest('--ding_secret', ding_secret,
                           '--ding_access_token', ding_access,
